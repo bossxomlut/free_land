@@ -1,0 +1,138 @@
+[
+  {
+    "character_id": "pom_pom_v1",
+    "name": "Pom-Pom",
+    "archetype": "tiny_puffball_mascot",
+    "vibe": [
+      "gentle",
+      "cozy",
+      "pure",
+      "nature_connected"
+    ],
+    "anatomy": {
+      "body_shape": "rounded scalloped cotton puffball, slightly squat proportions",
+      "limbs": "short stubby rounded arms, tiny two-toed feet, no tail",
+      "head_marker": "small two-leaf green sprout growing from top center",
+      "face": "large dark brown glossy eyes with catchlights, tiny curved mouth, soft rosy cheeks"
+    },
+    "signature_gear": {
+      "default": "coral-peach knitted scarf tied loosely around neck",
+      "optional_props": [
+        "ceramic coffee cup",
+        "dandelion seed",
+        "wooden pencil"
+      ]
+    },
+    "palette_hex": {
+      "cotton_white": "#FFFFFF",
+      "creamy_fluff": "#FFF3E0",
+      "blush_pink": "#FFBBBB",
+      "sprout_green": "#88C070",
+      "coral_ribbon": "#FF7A6B"
+    },
+    "rendering_style": {
+      "medium": "soft 2D storybook illustration with subtle crayon/pastel grain",
+      "linework": "warm muted brown outlines, soft edges, no harsh black ink",
+      "lighting": "diffused warm morning light, gentle contact shadows"
+    },
+    "negative_constraints": [
+      "animal snout",
+      "pointed ears",
+      "realistic fur strands",
+      "3d CGI render",
+      "sharp neon colors",
+      "extra limbs",
+      "text watermarks"
+    ],
+    "master_prompt": "Cute tiny cotton puffball mascot Pom-Pom, scalloped creamy-white fluff body (#FFF3E0/#FFFFFF), small green sprout on top (#88C070), coral knitted scarf (#FF7A6B), big glossy dark eyes, rosy cheeks (#FFBBBB), stubby arms and tiny feet, warm muted brown soft outlines, cozy 2D children's book illustration, clean lighting, consistent proportions."
+  },
+  {
+    "character_id": "mallow_cloudy_v1",
+    "name": "Mallow / Cloudy",
+    "archetype": "dreamy_cloud_puffball",
+    "vibe": [
+      "dreamy",
+      "curious",
+      "whimsical",
+      "magical"
+    ],
+    "anatomy": {
+      "body_shape": "plump multi-lobed cloud puffball with soft bottom bumps",
+      "limbs": "short rounded arms, tiny stubby feet, buoyant floating feel",
+      "head_marker": "small glowing golden star resting on crown",
+      "face": "medium-large lavender-brown eyes with sparkle highlights, small O or smile mouth, soft blush"
+    },
+    "signature_gear": {
+      "default": "warm mustard-yellow crossbody satchel bag",
+      "optional_props": [
+        "sleeping pillow",
+        "floating star",
+        "question mark motif"
+      ]
+    },
+    "palette_hex": {
+      "sky_white": "#F7F9FF",
+      "soft_blue_shade": "#C9D8F5",
+      "lavender_tint": "#DDD3F2",
+      "star_gold": "#F7C948",
+      "satchel_ochre": "#E0B354"
+    },
+    "rendering_style": {
+      "medium": "pastel 2D editorial mascot art with airy gradients",
+      "linework": "soft periwinkle-brown outlines, gentle rim glow",
+      "lighting": "dreamy twilight/daylight diffusion, low-contrast shadows"
+    },
+    "negative_constraints": [
+      "heavy dark outlines",
+      "animal ears or tail",
+      "harsh studio contrast",
+      "hyper-realistic clouds",
+      "anatomical hands or fingers"
+    ],
+    "master_prompt": "Cute tiny cloud puffball character Mallow, airy white-to-lavender-blue gradients (#F7F9FF, #DDD3F2, #C9D8F5), glowing golden star on crown (#F7C948), mustard crossbody satchel (#E0B354), big dreamy eyes, soft blush, cozy pastel 2D mascot illustration, consistent silhouette."
+  },
+  {
+    "character_id": "bobo_pop_v1",
+    "name": "Bobo / Pop",
+    "archetype": "spiky_fluff_mascot",
+    "vibe": [
+      "playful",
+      "goofy",
+      "creative",
+      "spunky"
+    ],
+    "anatomy": {
+      "body_shape": "spiky-tufted round fluffball with energetic outward tufts",
+      "limbs": "short tufted arms, small stubby feet, expressive posture",
+      "head_marker": "striped knit beanie tilted slightly to one side",
+      "face": "round mint-green framed glasses over big glossy brown eyes, wide expressive mouth"
+    },
+    "signature_gear": {
+      "default": "mint-green round glasses + striped beanie",
+      "optional_props": [
+        "oversized pencil",
+        "motion lines",
+        "sketchbook"
+      ]
+    },
+    "palette_hex": {
+      "fluff_cream": "#F4EBD9",
+      "glasses_mint": "#7BC49C",
+      "stripe_coral": "#E58B7D",
+      "stripe_cream": "#F8F3E8",
+      "outline_cocoa": "#6B4E3D"
+    },
+    "rendering_style": {
+      "medium": "playful 2D comic-mascot illustration with textured tufts",
+      "linework": "cocoa-brown hand-drawn outlines, lively action marks",
+      "lighting": "bright cheerful daylight, crisp-soft shadows"
+    },
+    "negative_constraints": [
+      "realistic dog or cat muzzle",
+      "thin wire glasses changing shape",
+      "3d plastic sheen",
+      "muted desaturated horror palette"
+    ],
+    "master_prompt": "Cute tiny spiky fluffball mascot Bobo, warm cream tufts (#F4EBD9), round mint-green glasses (#7BC49C), striped beanie (#E58B7D/#F8F3E8), big cheerful eyes, cocoa outlines (#6B4E3D), playful 2D comic character sheet style, consistent proportions."
+  }
+]

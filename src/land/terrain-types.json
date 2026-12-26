@@ -1,0 +1,167 @@
+[
+ {
+  "id": "grass",
+  "name": "Grassland",
+  "top": "#91c979",
+  "edge": "#6daa5c",
+  "soil": "#a77c57",
+  "category": "Plains",
+  "walkable": true
+ },
+ {
+  "id": "sand",
+  "name": "Sand",
+  "top": "#edcf8b",
+  "edge": "#d5ad68",
+  "soil": "#b88a59",
+  "category": "Arid",
+  "walkable": true
+ },
+ {
+  "id": "stone",
+  "name": "Rocky Mountains",
+  "top": "#b4bac5",
+  "edge": "#929ba9",
+  "soil": "#737c8c",
+  "category": "Mountains & Rock",
+  "walkable": true
+ },
+ {
+  "id": "water",
+  "name": "Lake",
+  "top": "#77c7d0",
+  "edge": "#51aab9",
+  "soil": "#758a9e",
+  "category": "Waterways",
+  "walkable": false
+ },
+ {
+  "id": "moss",
+  "name": "Forest Moss",
+  "top": "#70ae79",
+  "edge": "#548e60",
+  "soil": "#806548",
+  "category": "Forest",
+  "walkable": true
+ },
+ {
+  "id": "meadow",
+  "name": "Flower Meadow",
+  "top": "#a6cb75",
+  "edge": "#81b45b",
+  "soil": "#a47b59",
+  "category": "Plains",
+  "walkable": true,
+  "description": "Flower-covered hills and colorful grasslands."
+ },
+ {
+  "id": "savanna",
+  "name": "Dry Savanna",
+  "top": "#c8b569",
+  "edge": "#ab954e",
+  "soil": "#aa7950",
+  "category": "Plains",
+  "walkable": true,
+  "description": "Golden grass hills with scattered trees."
+ },
+ {
+  "id": "snow",
+  "name": "Snowfield",
+  "top": "#e4edf4",
+  "edge": "#b9d2e3",
+  "soil": "#8999ac",
+  "category": "Mountains & Rock",
+  "walkable": true,
+  "description": "Snowy hills and frost-covered pines."
+ },
+ {
+  "id": "ice",
+  "name": "Glacier",
+  "top": "#9cdce9",
+  "edge": "#63b6d2",
+  "soil": "#6f91ae",
+  "category": "Mountains & Rock",
+  "walkable": true,
+  "description": "Blue ice and jagged ice spires."
+ },
+ {
+  "id": "volcano",
+  "name": "Volcano",
+  "top": "#a75842",
+  "edge": "#743b34",
+  "soil": "#51434a",
+  "category": "Mountains & Rock",
+  "walkable": false,
+  "description": "Volcanic terrain with glowing lava fissures."
+ },
+ {
+  "id": "crystal",
+  "name": "Crystal Highlands",
+  "top": "#9c91d5",
+  "edge": "#7466b6",
+  "soil": "#645d87",
+  "category": "Mountains & Rock",
+  "walkable": true,
+  "description": "Purple crystal hills and clusters."
+ },
+ {
+  "id": "canyon",
+  "name": "Red Canyon",
+  "top": "#cb845c",
+  "edge": "#aa6448",
+  "soil": "#986044",
+  "category": "Arid",
+  "walkable": true,
+  "description": "Layered red sandstone cliffs."
+ },
+ {
+  "id": "jungle",
+  "name": "Rainforest",
+  "top": "#459c64",
+  "edge": "#2c7951",
+  "soil": "#795b42",
+  "category": "Forest",
+  "walkable": true,
+  "description": "Dense canopies and lush green ferns."
+ },
+ {
+  "id": "mushroom",
+  "name": "Mushroom Forest",
+  "top": "#a183b8",
+  "edge": "#806498",
+  "soil": "#765d78",
+  "category": "Forest",
+  "walkable": true,
+  "description": "Giant mushrooms and purple moss."
+ },
+ {
+  "id": "swamp",
+  "name": "Swamp",
+  "top": "#799a79",
+  "edge": "#5b8066",
+  "soil": "#665d4e",
+  "category": "Waterways",
+  "walkable": true,
+  "description": "Damp mud, reeds, and marsh plants."
+ },
+ {
+  "id": "river",
+  "name": "River",
+  "top": "#60b8d1",
+  "edge": "#379bbd",
+  "soil": "#738da2",
+  "category": "Waterways",
+  "walkable": false,
+  "description": "Flowing blue water with soft banks."
+ },
+ {
+  "id": "coral",
+  "name": "Coral Reef",
+  "top": "#69c9bd",
+  "edge": "#41a99f",
+  "soil": "#768f99",
+  "category": "Waterways",
+  "walkable": false,
+  "description": "Turquoise water and colorful coral clusters."
+ }
+]
