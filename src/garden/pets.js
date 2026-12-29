@@ -82,114 +82,87 @@ function legs(root,{coat,paw,x,y,front,back,length,width}){
  }
  return result;
 }
-// A soft, upright Shiba mascot with a lifted tee and gathered joggers.
+// A seated, soft-clay Shiba with a broad cream face and closed smiling eyes.
 function shiba(){
- let root=new T.Group();root.scale.setScalar(.82);shadow(root,.37,.29);
- const fur='#d9914e',cream='#f2dbb3',pale='#fae6c6',dark='#49362b';
- const tee='#e86d3e',seam='#bc5031',pants='#886346',cuff='#715039';
+ let root=new T.Group();root.scale.setScalar(.92);shadow(root,.39,.33);
+ const fur='#dba578',warm='#e7b58e',cream='#f1e4d2',milk='#f8eee1',ink='#423b35';
  let body=group(root);
- function fabric(rows,color,hem=0){
-  let profile=new T.CatmullRomCurve3(rows.map(([y,x,z])=>V(x,y,z)),false,'catmullrom',.35);
-  let pos=[],ix=[],N=64,R=30;
-  for(let j=0;j<=R;j++){
-   let t=j/R,p=profile.getPoint(t);
-   for(let i=0;i<=N;i++){
-    let a=i/N*Math.PI*2,front=Math.max(0,Math.cos(a));
-    let fold=1+.012*Math.sin(a*9+.3)*Math.sin(Math.PI*t);
-    pos.push(Math.sin(a)*p.x*fold,p.y+hem*front**4*(1-t)**2,Math.cos(a)*p.z*fold);
-    if(j<R&&i<N){let k=j*(N+1)+i;ix.push(k,k+1,k+N+1,k+1,k+N+2,k+N+1)}
-   }
-  }
-  let g=new T.BufferGeometry();g.setIndex(ix);g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
-  return mesh(body,g,new T.MeshStandardMaterial({color,roughness:.96,side:T.DoubleSide}));
- }
- function piping(parent,y,rx,rz,col,r,raise=0){
-  let pts=[];
-  for(let i=0;i<=48;i++){let a=i/48*Math.PI*2;pts.push([Math.sin(a)*rx,y+raise*Math.max(0,Math.cos(a))**4,Math.cos(a)*rz])}
-  return curve(parent,pts,r,r,col);
- }
- // Rounded jogger seat and a warm peach belly.
- fabric([[.30,.20,.16],[.35,.29,.22],[.45,.35,.25],[.58,.34,.24],[.65,.31,.22]],pants);
- oval(body,'#edb58e',0,.755,0,.345,.305,.267);
- oval(body,'#f2bf99',0,.74,.135,.277,.235,.155);
- oval(body,'#b98566',0,.735,.286,.018,.012,.009);
- fabric([[.565,.343,.245],[.59,.353,.255],[.64,.344,.249]],cuff);
- piping(body,.625,.349,.252,'#ad845c',.012);
- // Drawstring and two small cord ends.
- curve(body,[[-.035,.613,.259],[-.07,.57,.275],[-.09,.53,.28]],.012,.008,'#ddbc8b');
- curve(body,[[.025,.613,.259],[.06,.56,.275],[.065,.51,.28]],.012,.008,'#ddbc8b');
- oval(body,'#c69f70',0,.612,.259,.033,.024,.021);
- fabric([[.80,.346,.253],[.86,.34,.258],[.98,.305,.223],[1.08,.235,.17],[1.11,.17,.14]],tee,.115);
- piping(body,.802,.347,.254,seam,.012,.115);
- piping(body,1.107,.174,.142,seam,.014);
- // Short gathered trouser legs and broad paws.
- let feet=[];
+ oval(body,fur,0,.48,-.025,.29,.415,.255);
+ // Rounded seated haunches sit behind the front legs.
  for(let side of [-1,1]){
-  let leg=group(root,side*.17,.39,0);
-  oval(leg,pants,0,-.075,0,.154,.205,.185);
-  let band=mesh(leg,new T.TorusGeometry(.11,.024,10,36),cuff);
-  band.rotation.x=Math.PI/2;band.position.y=-.245;band.scale.y=1.15;
-  oval(leg,fur,0,-.30,.065,.119,.092,.177);
-  for(let j=-1;j<=1;j++)oval(leg,cream,j*.052,-.322,.173,.039,.047,.052);
-  feet.push(leg);
+  oval(body,fur,side*.235,.28,-.115,.155,.245,.205);
+  oval(body,cream,side*.24,.088,-.09,.115,.078,.166);
  }
- let head=group(body,0,1.205,.015);
- // A broad cheek silhouette with a soft cream mask, baked into the surface.
- let faceGeo=new T.SphereGeometry(1,64,40),p=faceGeo.attributes.position,colors=[];
- let base=new T.Color(fur),milk=new T.Color(cream),warm=new T.Color('#e5a565');
+ let chestGeo=new T.SphereGeometry(1,48,32),cp=chestGeo.attributes.position;
+ for(let i=0;i<cp.count;i++){
+  let x=cp.getX(i),y=cp.getY(i),z=cp.getZ(i);
+  cp.setXYZ(i,x*(.77+.24*y),y,z);
+ }
+ chestGeo.computeVertexNormals();
+ let bib=mesh(body,chestGeo,cream);bib.position.set(0,.54,.177);bib.scale.set(.285,.365,.126);
+ for(let side of [-1,1]){
+  let leg=group(body,side*.164,.49,.155);
+  let shin=oval(leg,fur,0,-.19,.015,.098,.29,.107);shin.rotation.x=-.04;
+  oval(leg,cream,0,-.403,.060,.105,.086,.151);
+  // Subtle toe grooves on the rounded cream paws.
+  for(let x of [-.034,.034]){
+   curve(leg,[[x,-.383,.179],[x,-.414,.190],[x,-.435,.172]],.004,.003,'#c5b5a2');
+  }
+ }
+ let head=group(body,0,1.005,.075);
+ let faceGeo=new T.SphereGeometry(1,96,64),p=faceGeo.attributes.position,colors=[];
+ let base=new T.Color(fur),top=new T.Color(warm),white=new T.Color(milk);
  for(let i=0;i<p.count;i++){
   let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-  let cheek=1+.11*Math.exp(-((y+.28)**2)/.24);
-  p.setXYZ(i,x*cheek,y,z);
-  let mask=T.MathUtils.smoothstep(-y+.20*Math.abs(x)+.08*z,.23,.72)*T.MathUtils.smoothstep(z,-.25,.55);
-  let col=base.clone().lerp(warm,.15+.18*Math.max(0,y)).lerp(milk,mask);
+  let cheek=1+.10*Math.exp(-((y+.32)**2)/.23);
+  let muzzle=.075*Math.exp(-(x*x+(y+.20)**2)/.27)*Math.max(0,z);
+  p.setXYZ(i,x*cheek,y,z+muzzle);
+  // Cream rises into the cheeks and fades around the back of the head.
+  let boundary=.01+.17*Math.abs(x)+.025*Math.cos(x*10);
+  let mask=(1-T.MathUtils.smoothstep(y,boundary-.075,boundary+.045))*
+    T.MathUtils.smoothstep(z,-.50,.10);
+  let col=base.clone().lerp(top,.22+.18*Math.max(0,y)).lerp(white,mask*.96);
   colors.push(col.r,col.g,col.b);
  }
  faceGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));faceGeo.computeVertexNormals();
- let face=mesh(head,faceGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.9}));
- face.scale.set(.342,.292,.282);
+ let face=mesh(head,faceGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.69}));
+ face.scale.set(.46,.342,.351);
  for(let side of [-1,1]){
-  let ear=group(head,side*.205,.176,-.035);
+  let ear=group(head,side*.272,.245,-.025);
   ear.rotation.z=-side*.17;ear.rotation.y=side*.12;
-  mesh(ear,earGeometry(.27,.118,.079,side*.025),fur);
-  let inner=mesh(ear,earGeometry(.185,.073,.026,side*.018),'#bc806b');
-  inner.position.set(0,.035,.047);
-  let brow=oval(head,cream,side*.145,.147,.232,.062,.033,.028);
-  brow.rotation.z=-side*.28;
+  mesh(ear,earGeometry(.255,.128,.087,side*.014),fur);
+  let inner=mesh(ear,earGeometry(.168,.078,.026,side*.010),'#ecd0b5');
+  inner.position.set(0,.037,.055);
  }
- let gaze=eyes(head,{x:.143,y:.040,z:.253,size:.065,iris:'#705139'});
- // Open smile, tongue and a short, rounded muzzle.
- oval(head,'#694034',0,-.132,.273,.098,.078,.045);
- oval(head,'#d7837d',0,-.169,.306,.054,.035,.021);
- for(let side of [-1,1])oval(head,pale,side*.071,-.073,.264,.104,.075,.093);
- oval(head,dark,0,-.027,.346,.072,.046,.049);
- oval(head,'#917260',-.018,-.010,.385,.022,.010,.009);
- let arms=[];
+ function faceZ(x,y){
+  let v=Math.max(.03,1-(x/.48)**2-(y/.342)**2);
+  return .351*Math.sqrt(v)+.019;
+ }
  for(let side of [-1,1]){
-  let arm=group(body,side*.272,1.015,0);
-  arm.rotation.z=side*.35;
-  oval(arm,tee,0,-.115,0,.137,.175,.143);
-  let trim=mesh(arm,new T.TorusGeometry(.104,.012,10,32),seam);
-  trim.rotation.x=Math.PI/2;trim.position.y=-.23;
-  oval(arm,fur,0,-.285,0,.095,.151,.098);
-  oval(arm,cream,0,-.393,.018,.102,.108,.101);
-  oval(arm,'#aa7866',0,-.409,.103,.045,.046,.016);
-  for(let j=-1;j<=1;j++)oval(arm,'#b98674',j*.043,-.361,.094,.022,.024,.015);
-  arms.push(arm);
+  let brow=oval(head,cream,side*.143,.207,faceZ(side*.143,.207),.051,.029,.023);
+  brow.rotation.z=side*.17;
+  let points=[];
+  for(let [x,y] of [[.075,.080],[.115,.064],[.17,.066],[.218,.088],[.245,.091]]){
+   points.push([side*x,y,faceZ(side*x,y)+.012]);
+  }
+  curve(head,points,.012,.006,ink);
  }
- let tail=group(body,0,.52,-.22);
- curve(tail,[[0,0,0],[-.20,.10,-.15],[-.32,.24,-.13],[-.29,.34,.01],[-.20,.28,.07]],.13,.08,fur);
- oval(tail,cream,-.20,.28,.07,.085,.091,.084);
- return {root,animate(t,phase,moving){
-  feet.forEach((f,i)=>{f.rotation.x=moving?Math.sin(t*6+i*Math.PI+phase)*.23:0});
-  body.position.y=moving?Math.abs(Math.sin(t*6+phase))*.015:Math.sin(t*2+phase)*.005;
-  head.rotation.y=Math.sin(t*1.4+phase)*.12;
-  head.rotation.z=Math.sin(t*1.1+phase)*.035;
-  tail.rotation.z=Math.sin(t*3+phase)*.12;
-  let wave=Math.pow(Math.max(0,Math.sin((t+phase)*.55)),8);
-  arms[0].rotation.z=-.32+Math.sin(t*6+phase)*.035;
-  arms[1].rotation.z=.32+wave*(1.95+.18*Math.sin(t*9));
-  gaze.forEach(e=>e.scale.y=((t+phase)%4.7<.12)?.12:1);
+ // A polished nose and a pair of curved smile lines.
+ let nose=oval(head,'#393532',0,.006,.372,.080,.049,.051);
+ nose.material=new T.MeshStandardMaterial({color:0x393532,roughness:.27});
+ oval(head,'#8a8179',-.021,.025,.409,.025,.010,.010);
+ curve(head,[[0,-.025,.400],[0,-.074,.399],[0,-.093,.393]],.011,.009,ink);
+ for(let side of [-1,1]){
+  curve(head,[[0,-.092,.394],[side*.054,-.128,.390],[side*.112,-.130,.379],[side*.163,-.095,.363]],.010,.006,ink);
+ }
+ let tail=group(body,-.16,.43,-.20);
+ curve(tail,[[0,0,0],[-.18,.03,-.10],[-.28,.16,-.12],[-.23,.27,-.07],[-.12,.27,-.02]],.15,.085,fur);
+ oval(tail,cream,-.12,.27,-.02,.095,.091,.085);
+ return {root,animate(t,phase){
+  body.position.y=Math.sin(t*1.9+phase)*.006;
+  head.rotation.z=Math.sin(t*.9+phase)*.025;
+  head.rotation.y=Math.sin(t*.65+phase)*.07;
+  tail.rotation.z=Math.sin(t*2.6+phase)*.085;
  }};
 }
 function cat(){
@@ -257,16 +230,20 @@ function cat(){
 }
 export function makePets(scene,ground){
  let routes=[
-  {pet:shiba(),points:[[1.0,2.7],[2.2,2.1],[3.8,2.2],[4.5,3.3],[3.4,3.7],[1.7,3.5]],phase:1,speed:.022},
+  {pet:shiba(),fixed:[2.65,3.12],yaw:.50,phase:1},
   {pet:cat(),points:[[-1.6,-1.9],[-.5,-1.4],[.65,-1.8],[1.35,-2.6],[.1,-3.1],[-1.4,-2.8]],phase:3,speed:.016}
  ];
  for(let r of routes){
   scene.add(r.pet.root);
-  r.curve=new T.CatmullRomCurve3(r.points.map(([x,z])=>V(x,0,z)),true,'catmullrom',.4);
+  if(r.points)r.curve=new T.CatmullRomCurve3(r.points.map(([x,z])=>V(x,0,z)),true,'catmullrom',.4);
  }
  return (t,reduced)=>{
   for(let r of routes){
    // Slow, periodic pauses keep the stroll relaxed.
+   if(r.fixed){
+    let [x,z]=r.fixed;r.pet.root.position.set(x,ground(x,z)+.02,z);r.pet.root.rotation.y=r.yaw;
+    r.pet.animate(reduced?0:t,r.phase,false);continue;
+   }
    let time=reduced?0:t,u=(time*r.speed+.015*Math.sin(time*.7+r.phase)+1)%1;
    let p=r.curve.getPointAt(u),d=r.curve.getTangentAt(u);
    r.pet.root.position.set(p.x,ground(p.x,p.z)+.025,p.z);
