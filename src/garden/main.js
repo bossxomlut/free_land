@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {makeLandscape} from './landscape.js';
+import {makePets} from './pets.js';
 import {createCharacter} from '../characters/factory.js';
 import specs from '../config/seed-specs.json';
 import './style.css';
@@ -33,6 +34,7 @@ sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=3;scene.add(
 const fill=new T.DirectionalLight(0xd9e8ff,.8);fill.position.set(-7,6,-7);scene.add(fill);
 
 const landscape=makeLandscape(scene);
+const updatePets=makePets(scene,landscape.ground);
 // Soft contact shadow beneath the floating garden.
 const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=256;
 const sh=shadowCanvas.getContext('2d'),gradient=sh.createRadialGradient(128,128,28,128,128,125);
@@ -82,6 +84,7 @@ new ResizeObserver(resize).observe(host);resize();
 const clock=new T.Clock();
 function frame(){
  let dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime,anim=reduced?0:t;
+ updatePets(anim,reduced);
  for(let {model,offset} of friends){
   let u=(offset+anim*.018)%1,p=trail.getPointAt(u),d=trail.getTangentAt(u);
   model.root.position.set(p.x,landscape.ground(p.x,p.z)+.075,p.z);
