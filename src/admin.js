@@ -6,7 +6,7 @@ import {readLibrary,writeLibrary,parseSpecs,rigFor,renderConfig} from './config/
 import {usingSupabase,backendReady,loadSpecs,saveSpecs,subscribeSpecs,subscribeResidents,addResident,removeResident} from './backend/worldBackend.js';
 import './admin.css';
 const root=document.querySelector('#admin');
-root.innerHTML=`<header><a class="brand" href="/"><span>✿</span> Pom-Pom & Friends</a><a class="link" href="/">↗ Open world</a></header>
+root.innerHTML=`<header><a class="brand" href="/"><span>✿</span> Pom-Pom & Friends</a><a class="link" href="/world.html">↗ Shared world</a></header>
 <main><div class="heading"><div><div class="eyebrow">STUDIO / ADMIN</div><h1>Character Library</h1><p>Import specs, preview characters, and manage world residents.</p></div><button id="import" class="primary">＋ Import spec</button><input id="file" type="file" accept=".md,.json,.txt,application/json,text/markdown" hidden></div>
 <div id="notice" role="status"></div>
 <div class="layout"><section><div class="section-head"><h2>Characters</h2><span id="count"></span></div><div id="list" class="list"></div></section>
