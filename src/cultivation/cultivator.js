@@ -4,7 +4,7 @@ import {MEDITATION_Z} from './sect.js';
 
 export function cultivator(scene){
  let anchor=group(scene,0,.355,MEDITATION_Z);anchor.rotation.y=.25;
- const robe='#326b68',deep='#294e58',light='#69968a',lining='#b6c6ac',gold='#c4a66e',
+ const robe='#987047',deep='#65462f',light='#c2955c',lining='#e4cf9f',gold='#d6ad65',
   hair='#263b3c',strand='#405252',skin='#d8ae90',shadow='#9c7560';
  // Pleated fabric spreads over the crossed legs.
  function skirt(){
@@ -111,9 +111,31 @@ export function cultivator(scene){
   let a=(i-4)*.20;
   line(head,[[Math.sin(a)*.20,.14,Math.cos(a)*.17-.01],[Math.sin(a)*.19,.22,Math.cos(a)*.12-.02],[Math.sin(a)*.09,.29,-.07]],.0035,strand);
  }
+ // A ceremonial sword rests in its decorated scabbard behind the cultivator.
+ {
+  let relic=group(anchor,-.12,.98,-.31);
+  relic.rotation.z=-.72;
+  let sheath=mesh(relic,new T.CylinderGeometry(.075,.035,1.48,8),'#65432d');
+  sheath.position.y=-.35;sheath.scale.z=.70;
+  for(let y of [-1.06,-.77,.27,.39]){
+   let band=mesh(relic,new T.CylinderGeometry(.082,.082,.046,12),gold);
+   band.position.y=y;band.scale.z=.78;
+  }
+  ball(relic,gold,0,-1.11,0,.050,.082,.038);
+  block(relic,gold,0,.46,0,.39,.058,.12);
+  ball(relic,'#ad6336',0,.49,0,.09,.067,.075);
+  let grip=mesh(relic,new T.CylinderGeometry(.047,.052,.33,12),'#744630');
+  grip.position.y=.67;
+  for(let j=0;j<6;j++){
+   let wrap=mesh(relic,new T.TorusGeometry(.050,.009,6,20),gold);
+   wrap.rotation.x=Math.PI/2;wrap.position.y=.53+j*.052;
+  }
+  ball(relic,gold,0,.86,0,.074,.085,.070);
+  ball(relic,'#e39a48',0,.88,.040,.038,.044,.030);
+ }
  // Breathing moves only the torso a little; the seated base remains still.
  let qi=group(anchor);
- let glow=new T.MeshBasicMaterial({color:0x9cdbbd,transparent:true,opacity:.4,depthWrite:false});
+ let glow=new T.MeshBasicMaterial({color:0xffbd62,transparent:true,opacity:.4,depthWrite:false});
  let filaments=[];
  for(let k=0;k<3;k++){
   let pts=[];
@@ -124,7 +146,7 @@ export function cultivator(scene){
   let m=line(qi,pts,.010,glow,false,84);m.castShadow=false;filaments.push(m);
  }
  let random=rng(930),count=150,particles=new T.InstancedMesh(new T.SphereGeometry(1,8,6),
-  new T.MeshBasicMaterial({color:0xb6e8c4,transparent:true,opacity:.72,depthWrite:false}),count);
+  new T.MeshBasicMaterial({color:0xffbb65,transparent:true,opacity:.72,depthWrite:false}),count);
  qi.add(particles);
  let motes=Array.from({length:count},()=>({a:random()*Math.PI*2,h:random(),r:.85+random()*.62,s:.009+random()*.018}));
  let dummy=new T.Object3D();

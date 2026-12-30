@@ -5,6 +5,7 @@ import {mountains,clouds} from './mountains.js';
 import {sect} from './sect.js';
 import {batchStatic} from './batch-static.js';
 import {cultivator} from './cultivator.js';
+import {earthFire} from './earth-fire.js';
 import './style.css';
 
 const host=document.querySelector('#cultivation'),scene=new T.Scene();
@@ -54,6 +55,7 @@ mountains(scene);
 const updateClouds=clouds(scene);
 batchStatic(sect(scene));
 const updateHero=cultivator(scene);
+const updateEarthFire=earthFire(scene);
 // A few distant cranes, gliding through the valley.
 const cranes=[],random=rng(19);
 for(let i=0;i<7;i++){
@@ -84,7 +86,7 @@ function frame(){
  else{let q=(cycle-6)/6;breath=.5+.5*Math.cos(Math.PI*q);label='Exhale'}
  if(label!==lastPhase){phase.textContent=label;lastPhase=label}
  document.querySelector('.breath-dot').style.transform='scale('+(0.75+breath*.55)+')';
- updateHero(a,breath);updateClouds(a);
+ updateHero(a,breath);updateEarthFire(a,breath);updateClouds(a);
  cranes.forEach(({g,wings,x,y,phase})=>{
   g.position.x=x+Math.sin(a*.12+phase)*1.3;g.position.y=y+Math.sin(a*.22+phase)*.12;
   wings.forEach((w,i)=>{w.rotation.z=(i?1:-1)*Math.sin(a*1.2+phase)*.16});
