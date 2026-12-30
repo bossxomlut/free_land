@@ -7,6 +7,7 @@ export function batchStatic(root){
  const inverse=root.matrixWorld.clone().invert(),buckets=new Map();
  root.traverse(object=>{
   if(!object.isMesh||object.isInstancedMesh||Array.isArray(object.material)||object.material.vertexColors) return;
+  for(let p=object;p&&p!==root;p=p.parent)if(p.userData.draggable)return;
   const key=object.material.uuid+':'+object.castShadow+':'+object.receiveShadow;
   if(!buckets.has(key))buckets.set(key,[]);
   buckets.get(key).push(object);

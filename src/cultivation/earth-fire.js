@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {group,mesh,line,rng,ball} from './geometry.js';
 import {MEDITATION_Z} from './sect.js';
+import {stoneFlight} from './stone-flight.mjs';
+import {lavaRockFactory} from './lava-rock.js';
 
 export function earthFire(scene){
  const root=group(scene,0,0,MEDITATION_Z),random=rng(407);
@@ -34,19 +36,13 @@ export function earthFire(scene){
   let branch=[tip,[Math.sin(a)*1.65,Math.cos(a)*1.65],[Math.sin(a)*1.83,Math.cos(a)*1.83]];
   fissure(branch,.027,basalt,.351);fissure(branch,.010,seam,.354);
  }
- let stones=[];
+ let stones=[],lavaRocks=lavaRockFactory();
  for(let i=0;i<9;i++){
-  let g=group(root),geo=new T.DodecahedronGeometry(1,0);
-  let rock=mesh(g,geo,basalt);
-  rock.scale.set(.14+random()*.12,.12+random()*.12,.13+random()*.10);
-  // A luminous inner fracture peeks through the floating basalt.
-  let ember=mesh(g,new T.DodecahedronGeometry(1,0),seam);
-  ember.scale.copy(rock.scale).multiplyScalar(.70);
-  let edges=new T.LineSegments(new T.EdgesGeometry(geo),
-   new T.LineBasicMaterial({color:0xb7672b,transparent:true,opacity:.62}));
-  edges.scale.copy(rock.scale).multiplyScalar(1.003);g.add(edges);
+  let handle=group(root),g=group(handle);
+  lavaRocks.add(g,i,[.17+random()*.13,.14+random()*.13,.15+random()*.12]);
   let angle=i*Math.PI*2/9;
-  stones.push({g,angle,phase:random()*6.28});
+  let flight=stoneFlight(root,g,handle,angle,i);
+  stones.push({g,handle,flight});
  }
  const count=95,embers=new T.InstancedMesh(new T.SphereGeometry(1,6,4),core,count);
  root.add(embers);
@@ -54,14 +50,11 @@ export function earthFire(scene){
  const dummy=new T.Object3D();
  const fireLight=new T.PointLight(0xff791d,4,5,2);
  fireLight.position.set(0,.62,0);root.add(fireLight);
- return (t,breath)=>{
+ const update=(t,breath)=>{
   seam.emissiveIntensity=1.35+breath*1.1;
+  lavaRocks.update(t,breath);
   fireLight.intensity=3+breath*2;
-  stones.forEach(({g,angle,phase},i)=>{
-   let a=angle+t*.10,r=1.55+.12*Math.sin(t*.7+phase);
-   g.position.set(Math.cos(a)*r,.65+(i%3)*.24+.10*Math.sin(t+phase),Math.sin(a)*r*.80);
-   g.rotation.set(t*.13+phase,a,t*.09);
-  });
+  stones.forEach(({flight})=>flight.update(t));
   motes.forEach((m,i)=>{
    let h=(m.h+t*.09)%1,a=m.a+t*.16+h*1.4;
    dummy.position.set(Math.cos(a)*m.r,.39+h*2.1,Math.sin(a)*m.r*.8);
@@ -70,4 +63,5 @@ export function earthFire(scene){
   });
   embers.instanceMatrix.needsUpdate=true;
  };
+ return {update,stones};
 }

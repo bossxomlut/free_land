@@ -6,6 +6,7 @@ import {sect} from './sect.js';
 import {batchStatic} from './batch-static.js';
 import {cultivator} from './cultivator.js';
 import {earthFire} from './earth-fire.js';
+import {enableObjectDrag} from './drag.js';
 import './style.css';
 
 const host=document.querySelector('#cultivation'),scene=new T.Scene();
@@ -54,8 +55,12 @@ let rim=new T.DirectionalLight(0xf5c587,.7);rim.position.set(-8,4,5);scene.add(r
 mountains(scene);
 const updateClouds=clouds(scene);
 batchStatic(sect(scene));
-const updateHero=cultivator(scene);
-const updateEarthFire=earthFire(scene);
+const hero=cultivator(scene),earth=earthFire(scene);
+enableObjectDrag(renderer.domElement,camera,controls,scene,[
+ {pick:hero.relicTip,kind:'relic',canSelect:hero.relicReady,onClick:hero.clickRelic,reset:hero.resetRelic},
+ ...earth.stones.map(({g,handle,flight})=>({pick:g,move:handle,kind:'rock',flight}))
+]);
+const updateHero=hero.update,updateEarthFire=earth.update;
 // A few distant cranes, gliding through the valley.
 const cranes=[],random=rng(19);
 for(let i=0;i<7;i++){

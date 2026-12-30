@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {V,color,mesh,group,ball,block,line,tapered,rng} from './geometry.js';
 import {MEDITATION_Z} from './sect.js';
+import {greatswordTrail} from './greatsword-trail.js';
+import {lavaBlade} from './lava-blade.js';
 
 export function cultivator(scene){
  let anchor=group(scene,0,.355,MEDITATION_Z);anchor.rotation.y=.25;
@@ -112,26 +114,89 @@ export function cultivator(scene){
   line(head,[[Math.sin(a)*.20,.14,Math.cos(a)*.17-.01],[Math.sin(a)*.19,.22,Math.cos(a)*.12-.02],[Math.sin(a)*.09,.29,-.07]],.0035,strand);
  }
  // A ceremonial sword rests in its decorated scabbard behind the cultivator.
+ let relic=group(anchor,-.12,1.23,-.33);
+ let relicTip=group(relic,0,.83,0);
+ let scabbard=group(anchor,-.12,1.23,-.33);scabbard.rotation.z=-1.0;
  {
-  let relic=group(anchor,-.12,.98,-.31);
-  relic.rotation.z=-.72;
-  let sheath=mesh(relic,new T.CylinderGeometry(.075,.035,1.48,8),'#65432d');
-  sheath.position.y=-.35;sheath.scale.z=.70;
-  for(let y of [-1.06,-.77,.27,.39]){
-   let band=mesh(relic,new T.CylinderGeometry(.082,.082,.046,12),gold);
-   band.position.y=y;band.scale.z=.78;
+  relic.rotation.z=-1.0;
+  // Broad, flattened scabbard with bronze fittings.
+  let sheath=mesh(scabbard,new T.CylinderGeometry(1,.68,1.98,4),'#65432d');
+  sheath.position.y=-.59;sheath.scale.set(.25,1,.082);
+  for(let y of [-1.53,-1.12,.25,.39]){
+   let band=mesh(scabbard,new T.CylinderGeometry(1,1,.055,4),gold);
+   band.position.y=y;band.scale.set(y< -1.4?.15:.26,1,.085);
   }
-  ball(relic,gold,0,-1.11,0,.050,.082,.038);
-  block(relic,gold,0,.46,0,.39,.058,.12);
+  ball(scabbard,gold,0,-1.58,0,.15,.065,.068);
+  block(relic,gold,0,.46,0,.78,.075,.16);
+  for(let side of [-1,1])ball(relic,gold,side*.38,.46,0,.07,.065,.08);
   ball(relic,'#ad6336',0,.49,0,.09,.067,.075);
-  let grip=mesh(relic,new T.CylinderGeometry(.047,.052,.33,12),'#744630');
-  grip.position.y=.67;
+  let grip=mesh(relic,new T.CylinderGeometry(.061,.065,.43,12),'#744630');
+  grip.position.y=.71;
   for(let j=0;j<6;j++){
-   let wrap=mesh(relic,new T.TorusGeometry(.050,.009,6,20),gold);
-   wrap.rotation.x=Math.PI/2;wrap.position.y=.53+j*.052;
+   let wrap=mesh(relic,new T.TorusGeometry(.064,.010,6,20),gold);
+   wrap.rotation.x=Math.PI/2;wrap.position.y=.52+j*.072;
   }
-  ball(relic,gold,0,.86,0,.074,.085,.070);
-  ball(relic,'#e39a48',0,.88,.040,.038,.044,.030);
+  ball(relic,gold,0,.96,0,.095,.10,.085);
+  ball(relic,'#e39a48',0,.98,.055,.05,.055,.035);
+  var crystalBlade=lavaBlade(relic);
+  crystalBlade.visible=false;
+ }
+ // The ornament floats around the seated figure when clicked.
+ const restPosition=relic.position.clone(),restRotation=relic.quaternion.clone();
+ const flightStart=new T.Vector3(),flightEnd=new T.Vector3(),direction=new T.Vector3();
+ const flightRotation=new T.Quaternion(),upAxis=new T.Vector3(0,1,0);
+ const drawAxis=upAxis.clone().applyQuaternion(restRotation).normalize();
+ const clearPosition=restPosition.clone().addScaledVector(drawAxis,2.12);
+ // The blade clears the scabbard before moving perpendicular to its axis.
+ const sidePosition=clearPosition.clone().add(new T.Vector3(0,0,1.15));
+ const swordTrail=greatswordTrail(anchor);
+ let flightState='idle',flightStarted=0,flightClock=0;
+ const ease=q=>q*q*(3-2*q),angle=.7;
+ const orbitStart=new T.Vector3(Math.cos(angle)*2.15,1.18+Math.sin(angle*2)*.17,Math.sin(angle)*1.72);
+ function tangent(a,out){return out.set(-Math.sin(a),Math.cos(a*2)*.12,Math.cos(a)*.8).normalize()}
+ tangent(angle,direction);flightRotation.setFromUnitVectors(upAxis,direction);
+ const orbitRotation=flightRotation.clone();
+ function clickRelic(){
+  if(flightState!=='idle')return;
+  crystalBlade.visible=true;flightState='flying';flightStarted=flightClock;
+ }
+ function resetRelic(){
+  swordTrail.reset();flightState='idle';crystalBlade.visible=false;
+  relic.position.copy(restPosition);relic.quaternion.copy(restRotation);
+ }
+ function updateRelic(t){
+  flightClock=t;
+  if(flightState==='idle')return;
+  const elapsed=t-flightStarted;
+  // Straight draw, perpendicular glide, turn, three laps, and the reverse return.
+  const draw=.65,side=.50,turn=.60,orbit=6;
+  const p1=draw,p2=p1+side,p3=p2+turn,p4=p3+orbit,p5=p4+turn,p6=p5+side,p7=p6+draw;
+  const progress=(a,b)=>ease(Math.max(0,Math.min(1,(elapsed-a)/(b-a))));
+  if(elapsed<p1){
+   relic.position.copy(restPosition).lerp(clearPosition,progress(0,p1));
+   relic.quaternion.copy(restRotation);
+  }else if(elapsed<p2){
+   relic.position.copy(clearPosition).lerp(sidePosition,progress(p1,p2));
+   relic.quaternion.copy(restRotation);
+  }else if(elapsed<p3){
+   let k=progress(p2,p3);
+   relic.position.copy(sidePosition).lerp(orbitStart,k);
+   relic.quaternion.copy(restRotation).slerp(orbitRotation,k);
+  }else if(elapsed<p4){
+   let a=angle+(elapsed-p3)/orbit*Math.PI*6;
+   relic.position.set(Math.cos(a)*2.15,1.18+Math.sin(a*2)*.17,Math.sin(a)*1.72);
+   relic.quaternion.setFromUnitVectors(upAxis,tangent(a,direction));
+  }else if(elapsed<p5){
+   let k=progress(p4,p5);
+   relic.position.copy(orbitStart).lerp(sidePosition,k);
+   relic.quaternion.copy(orbitRotation).slerp(restRotation,k);
+  }else if(elapsed<p6){
+   relic.position.copy(sidePosition).lerp(clearPosition,progress(p5,p6));
+   relic.quaternion.copy(restRotation);
+  }else if(elapsed<p7){
+   relic.position.copy(clearPosition).lerp(restPosition,progress(p6,p7));
+   relic.quaternion.copy(restRotation);
+  }else resetRelic();
  }
  // Breathing moves only the torso a little; the seated base remains still.
  let qi=group(anchor);
@@ -150,7 +215,9 @@ export function cultivator(scene){
  qi.add(particles);
  let motes=Array.from({length:count},()=>({a:random()*Math.PI*2,h:random(),r:.85+random()*.62,s:.009+random()*.018}));
  let dummy=new T.Object3D();
- return (t,breath)=>{
+ const update=(t,breath)=>{
+  updateRelic(t);
+  swordTrail.update(t,relic,flightState!=='idle');
   upper.position.y=.42+breath*.025;upper.scale.y=1+breath*.018;
   head.rotation.y=Math.sin(t*.7)*.018;head.rotation.z=Math.sin(t*.4)*.012;
   qi.rotation.y=t*.12;glow.opacity=.20+breath*.20;
@@ -161,4 +228,5 @@ export function cultivator(scene){
    let s=m.s*Math.sin(Math.PI*h);dummy.scale.setScalar(Math.max(.0001,s));dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);
   });particles.instanceMatrix.needsUpdate=true;
  };
+ return {anchor,update,relicTip,clickRelic,resetRelic,relicReady:()=>flightState==='idle'};
 }

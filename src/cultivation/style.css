@@ -8,3 +8,12 @@ body{background:#b9d3cf;font-family:ui-rounded,system-ui,-apple-system,sans-seri
 .breath{bottom:20px;left:50%;transform:translateX(-50%);padding:8px 14px;display:flex;gap:9px;align-items:center;pointer-events:none}
 .breath-dot{width:8px;height:8px;border-radius:50%;background:#cce9bb;box-shadow:0 0 10px #c4eab3}
 @media(prefers-reduced-motion:reduce){.breath-dot{box-shadow:none}}
+
+.drag-tools{position:fixed;top:18px;right:18px;display:flex;align-items:center;gap:10px;color:#f4eee1;font-size:12px}
+.drag-tools span,.drag-tools button{background:#203c3a80;border:1px solid #f3e7c944;backdrop-filter:blur(12px);border-radius:20px;padding:8px 13px}
+.drag-tools button{color:inherit;font:inherit;cursor:pointer}
+.drag-tools button:hover,.drag-tools button:focus-visible{background:#284b47bb}
+@media(max-width:600px){.drag-tools span{display:none}}
+
+.object-handle{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,-100%);margin-top:-5px;padding:4px 9px;border-radius:12px;background:#263c37e8;border:1px solid #f2ce8999;color:#fff0cf;font-size:11px;white-space:nowrap}
+.object-handle[hidden]{display:none}
